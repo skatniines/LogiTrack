@@ -1,6 +1,4 @@
-
 /* MENU LATERAL FIXE */
-
 .sidebar {
     position: fixed;
     top: 0;
@@ -68,7 +66,6 @@
 }
 
 /* CONTENU PRINCIPAL */
-
 .main-content {
     margin-left: 220px;
     padding: 35px;
@@ -76,7 +73,6 @@
 }
 
 /* AFFICHAGE DES PAGES */
-
 .page {
     display: none;
 }
@@ -86,7 +82,6 @@
 }
 
 /* TITRES */
-
 .welcome-panel,
 .page-heading {
     margin-bottom: 25px;
@@ -105,7 +100,6 @@
 }
 
 /* TABLEAU DE BORD */
-
 .statistics-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -114,7 +108,6 @@
 }
 
 /* PANNEAUX */
-
 .panel {
     background-color: white;
     border-radius: 14px;
@@ -137,7 +130,6 @@
 }
 
 /* BARRE DE RECHERCHE ET FILTRES */
-
 .toolbar {
     display: flex;
     align-items: center;
@@ -169,60 +161,6 @@
 }
 
 /* TABLEAU */
-
 .table-panel {
     overflow-x: auto;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-    .statistics-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .toolbar {
-        flex-wrap: wrap;
-    }
-}
-
-@media (max-width: 600px) {
-    .sidebar {
-        width: 75px;
-        padding: 20px 8px;
-    }
-
-    .logo h1,
-    .navigation span,
-    .server-status {
-        display: none;
-    }
-
-    .logo {
-        margin-bottom: 30px;
-    }
-
-    .nav-link {
-        justify-content: center;
-        font-size: 20px;
-    }
-
-    .main-content {
-        margin-left: 75px;
-        padding: 18px;
-    }
-
-    .statistics-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .welcome-panel h2,
-    .page-heading h2 {
-        font-size: 23px;
-    }
-
-    .panel-heading {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
 }

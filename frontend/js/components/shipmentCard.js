@@ -1,4 +1,3 @@
-
 const icons = {
     total: `<svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>`,
     transit: `<svg viewBox="0 0 24 24"><path d="M3 5h11v12H3z"/><path d="M14 9h4l3 4v4h-7z"/><circle cx="7.5" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg>`,

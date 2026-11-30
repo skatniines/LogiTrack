@@ -1,4 +1,4 @@
-
+// the timer resets every time you type
 export function debounce(callback, delay) {
     let timer;
 

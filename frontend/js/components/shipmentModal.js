@@ -1,7 +1,6 @@
-
 import { getStatusLabel, formatDate } from "./shipmentCard.js";
 
-// Afficher les informations dans la fenêtre
+//Show information in the window.
 export function fillShipmentDetails(shipment) {
     document.getElementById("detail-id").value = shipment.id;
 
@@ -35,22 +34,22 @@ export function fillShipmentDetails(shipment) {
     document.getElementById("detail-error").textContent = "";
 }
 
-// Ouvrir la fenêtre de détail
+// open the detail window
 export function openDetailModal() {
     document.getElementById("shipment-detail-dialog").showModal();
 }
 
-// Fermer la fenêtre de détail
+// close the detail window
 export function closeDetailModal() {
     document.getElementById("shipment-detail-dialog").close();
 }
 
-// Ouvrir la fenêtre de création
+// open the creation window
 export function openNewModal() {
     document.getElementById("new-shipment-dialog").showModal();
 }
 
-// Fermer la fenêtre de création
+// close the  creation window
 export function closeNewModal() {
     document.getElementById("new-shipment-dialog").close();
 }

@@ -1,6 +1,6 @@
+// CRUD and connexion the backend (read id)
 const API_URL = "http://localhost:3000/api/v1";
 
-// Récupérer toutes les expéditions
 export async function getShipments() {
     const response = await fetch(`${API_URL}/shipments`);
 
@@ -13,7 +13,6 @@ export async function getShipments() {
     return result.data;
 }
 
-// Récupérer une expédition par son identifiant
 export async function getShipmentById(id) {
     const response = await fetch(`${API_URL}/shipments/${id}`);
 
@@ -26,7 +25,6 @@ export async function getShipmentById(id) {
     return result.data;
 }
 
-// Créer une nouvelle expédition
 export async function createShipment(shipment) {
     const response = await fetch(`${API_URL}/shipments`, {
         method: "POST",
@@ -43,7 +41,6 @@ export async function createShipment(shipment) {
     return await response.json();
 }
 
-// Modifier une expédition
 export async function updateShipment(id, shipment) {
     const response = await fetch(`${API_URL}/shipments/${id}`, {
         method: "PUT",
@@ -60,7 +57,6 @@ export async function updateShipment(id, shipment) {
     return await response.json();
 }
 
-// Supprimer une expédition
 export async function deleteShipment(id) {
     const response = await fetch(`${API_URL}/shipments/${id}`, {
         method: "DELETE"

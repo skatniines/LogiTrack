@@ -1,6 +1,4 @@
-
-/* Réinitialisation de base */
-
+/* Basic reset */
 * {
     margin: 0;
     padding: 0;
@@ -18,7 +16,7 @@ button,
 input,
 select,
 textarea {
-    font: inherit;
+    font: inherit; /* The text around it*/
 }
 
 button {

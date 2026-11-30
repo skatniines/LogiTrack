@@ -1,37 +1,364 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>LogiTrack - Gestion des expéditions</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/components.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>LogiTrack</h1>
-    </header>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
 
-    <aside>
-        <nav>
-            <ul>
-                <li>
-                    <a href="#expeditions">Expéditions</a>
-                </li>
-            </ul>
+        <div class="logo">
+            <div class="logo-mark">⬡</div>
+            <h1>LogiTrack</h1>
+        </div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                ⌂ <span>Vue d'ensemble</span>
+            </a>
+
+            <a href="#expeditions" class="nav-link" data-page="expeditions">
+                ⬡ <span>Expéditions</span>
+            </a>
         </nav>
+
+        <div class="server-status">
+            <span></span> Serveur connecté
+        </div>
+
     </aside>
 
-    <main>
-        <section id="expeditions">
-            <h2>Gestion des expéditions</h2>
 
-            <p>Retrouvez et suivez vos expéditions.</p>
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
 
-            <div id="shipments-container"></div>
+        <!-- PAGE 1 : TABLEAU DE BORD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-panel">
+                <h2>Bienvenue sur LogiTrack</h2>
+                <p>Pilotez vos livraisons en temps réel.</p>
+            </div>
+
+            <!-- Statistiques -->
+            <div id="statistics-container" class="statistics-grid"></div>
+
+            <!-- Dernières expéditions -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <h3>Dernières expéditions</h3>
+
+                    <a href="#expeditions" data-page="expeditions">
+                        Voir toutes les expéditions →
+                    </a>
+                </div>
+
+                <div id="recent-shipments-container"></div>
+
+            </section>
 
         </section>
+
+
+        <!-- PAGE 2 : EXPEDITIONS -->
+        <section id="expeditions" class="page">
+
+            <div class="page-heading">
+                <h2>Expéditions</h2>
+                <p>Consultez et filtrez toutes les expéditions.</p>
+            </div>
+
+            <!-- Recherche et filtres -->
+            <div class="toolbar">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="⌕ Rechercher un colis..."
+                >
+
+                <select id="status-filter">
+                    <option value="">Tous les statuts</option>
+                    <option value="IN_TRANSIT">En transit</option>
+                    <option value="DELIVERED">Livré</option>
+                    <option value="DELAYED">En retard</option>
+                    <option value="PENDING">En attente</option>
+                </select>
+
+                <select id="carrier-filter">
+                    <option value="">Tous les transporteurs</option>
+                </select>
+
+                <button id="new-shipment-button" class="button-primary">
+                    + Nouvelle expédition
+                </button>
+
+            </div>
+
+            <!-- Tri -->
+            <div class="sort-line">
+                <label for="sort-filter">Trier par :</label>
+
+                <select id="sort-filter">
+                    <option value="date">Date estimée</option>
+                    <option value="priority">Priorité</option>
+                </select>
+            </div>
+
+            <!-- Tableau -->
+            <section class="panel table-panel">
+
+                <div id="shipments-container"></div>
+
+                <div id="pagination-container" class="pagination"></div>
+
+            </section>
+
+        </section>
+
     </main>
+
+
+    <!-- FENETRE : NOUVELLE EXPEDITION -->
+    <dialog id="new-shipment-dialog" class="modal">
+
+        <form id="new-shipment-form">
+
+            <div class="modal-heading">
+                <h2>Nouvelle expédition</h2>
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="close-new-dialog"
+                    aria-label="Fermer"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div class="form-grid">
+
+                <label>
+                    Destinataire
+                    <input type="text" id="new-recipient" required>
+                </label>
+
+                <label>
+                    Ville de destination
+                    <input type="text" id="new-city" required>
+                </label>
+
+                <label>
+                    Transporteur
+                    <select id="new-carrier" required>
+                        <option value="">Choisir</option>
+                        <option value="DHL">DHL</option>
+                        <option value="Chronopost">Chronopost</option>
+                        <option value="FedEx">FedEx</option>
+                        <option value="UPS">UPS</option>
+                    </select>
+                </label>
+
+                <label>
+                    Statut
+                    <select id="new-status">
+                        <option value="PENDING">En attente</option>
+                        <option value="IN_TRANSIT">En transit</option>
+                        <option value="DELIVERED">Livré</option>
+                        <option value="DELAYED">En retard</option>
+                    </select>
+                </label>
+
+                <label>
+                    Date de départ
+                    <input type="date" id="new-departure-date">
+                </label>
+
+                <label>
+                    Livraison estimée
+                    <input type="date" id="new-estimated-delivery">
+                </label>
+
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="new-priority">
+                Marquer comme prioritaire
+            </label>
+
+            <label>
+                Note interne
+                <textarea
+                    id="new-notes"
+                    rows="3"
+                    placeholder="Ajouter une note interne..."
+                ></textarea>
+            </label>
+
+            <div class="modal-actions">
+
+                <button type="button" class="button-secondary" id="cancel-new-dialog">
+                    Annuler
+                </button>
+
+                <button type="submit" class="button-primary">
+                    Enregistrer
+                </button>
+
+            </div>
+
+            <p id="new-shipment-error" class="form-error" role="alert"></p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- FENETRE : DETAIL ET MODIFICATION -->
+    <dialog id="shipment-detail-dialog" class="modal detail-modal">
+
+        <form id="shipment-detail-form">
+
+            <div class="modal-heading">
+                <h2>Détail de l'expédition</h2>
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="close-detail-dialog"
+                    aria-label="Fermer"
+                >
+                    ×
+                </button>
+            </div>
+
+            <input type="hidden" id="detail-id">
+
+            <div class="detail-grid">
+
+                <!-- Informations -->
+                <div class="detail-information">
+
+                    <h3 id="detail-tracking-number"></h3>
+
+                    <p>
+                        <strong>Destinataire :</strong>
+                        <span id="detail-recipient"></span>
+                    </p>
+
+                    <p>
+                        <strong>Ville :</strong>
+                        <span id="detail-city"></span>
+                    </p>
+
+                    <p>
+                        <strong>Transporteur :</strong>
+                        <span id="detail-carrier"></span>
+                    </p>
+
+                    <p>
+                        <strong>Date de départ :</strong>
+                        <span id="detail-departure"></span>
+                    </p>
+
+                    <p>
+                        <strong>Livraison estimée :</strong>
+                        <span id="detail-delivery"></span>
+                    </p>
+
+                </div>
+
+
+                <!-- Modification -->
+                <div class="detail-edit">
+
+                    <label>
+                        Modifier le statut
+
+                        <select id="detail-status">
+                            <option value="PENDING">En attente</option>
+                            <option value="IN_TRANSIT">En transit</option>
+                            <option value="DELIVERED">Livré</option>
+                            <option value="DELAYED">En retard</option>
+                        </select>
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="detail-priority">
+                        Marquer comme prioritaire
+                    </label>
+
+                    <label>
+                        Note interne
+
+                        <textarea id="detail-notes" rows="5"></textarea>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORIQUE DE L'EXPEDITION -->
+            <section class="shipment-history">
+
+                <h3>Historique de l'expédition</h3>
+
+                <div id="shipment-history-container">
+                    <p>Aucun historique disponible.</p>
+                </div>
+
+            </section>
+
+
+            <div class="modal-actions modal-actions-between">
+
+                <button
+                    type="button"
+                    class="button-danger"
+                    id="delete-shipment-button"
+                >
+                    Supprimer
+                </button>
+
+                <div>
+                    <button
+                        type="button"
+                        class="button-secondary"
+                        id="cancel-detail-dialog"
+                    >
+                        Fermer
+                    </button>
+
+                    <button type="submit" class="button-primary">
+                        Enregistrer
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="detail-error" class="form-error" role="alert"></p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="./js/main.js"></script>
 
 </body>
 </html>

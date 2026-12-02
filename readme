@@ -1,0 +1,53 @@
+# LogiTrack
+
+A web application for managing logistics shipments.
+
+## Overview
+
+LogiTrack is an application that allows users to view and manage logistics shipments through a web interface.
+
+## Features
+
+- Dashboard with shipment statistics
+- Display all shipments
+- Search for shipments
+- Filter by status and carrier
+- Sorting and pagination
+- View shipment details
+- Create a shipment
+- Update a shipment
+- Delete a shipment
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript (Vanilla JS)
+- REST API
+- Git and GitHub
+
+## How to Run the Project
+
+1. Clone the project.
+2. Start the backend server.
+3. Make sure the API is available at:
+
+   `http://localhost:3000/api/v1`
+
+4. Open `frontend/index.html` in a browser.
+
+## Project Structure
+
+```text
+LogiTrack/
+├── docs/
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   └── index.html
+└── README.md
+```
+
+## Project
+
+Developed as part of the CDA B2 training program.

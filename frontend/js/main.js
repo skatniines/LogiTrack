@@ -23,11 +23,9 @@ import { store } from "./state/store.js";
 import { debounce } from "./utils/debounce.js";
 import { saveFilters, getFilters } from "./utils/storage.js";
 
-// Nombre d'expéditions affichées par page
 const ITEMS_PER_PAGE = 5;
 let currentPage = 1;
 
-// ELEMENTS HTML
 const shipmentsContainer = document.getElementById("shipments-container");
 const statisticsContainer = document.getElementById("statistics-container");
 const recentContainer = document.getElementById("recent-shipments-container");
@@ -37,7 +35,6 @@ const statusFilter = document.getElementById("status-filter");
 const carrierFilter = document.getElementById("carrier-filter");
 const sortFilter = document.getElementById("sort-filter");
 
-// CHARGER LES EXPEDITIONS
 async function loadShipments() {
     try {
         const shipments = await getShipments();
@@ -56,11 +53,9 @@ async function loadShipments() {
     }
 }
 
-// AFFICHER LES STATISTIQUES
 function displayStatistics(shipments) {
     statisticsContainer.textContent = "";
 
-    // Uniformiser les statuts pour faciliter leur comparaison
     function normalizeStatus(status) {
         return status
             .toUpperCase()
@@ -70,7 +65,6 @@ function displayStatistics(shipments) {
             .replace(/[\s-]+/g, "_");
     }
 
-    // Compter les expéditions selon leur statut
     function countStatus(statuses) {
         return shipments.filter(item =>
             statuses.includes(normalizeStatus(item.status))
@@ -95,14 +89,12 @@ function displayStatistics(shipments) {
     });
 }
 
-// AFFICHER LES 3 DERNIERES EXPEDITIONS
 function displayRecentShipments(shipments) {
     recentContainer.textContent = "";
     const recentShipments = shipments.slice(0, 3);
     renderShipments(recentContainer, recentShipments);
 }
 
-// REMPLIR LE FILTRE DES TRANSPORTEURS
 function fillCarrierFilter(shipments) {
     const selectedCarrier = store.filters.carrier;
     carrierFilter.textContent = "";
@@ -123,12 +115,10 @@ function fillCarrierFilter(shipments) {
     carrierFilter.value = selectedCarrier;
 }
 
-// APPLIQUER LES FILTRES
 function applyFilters() {
     let shipments = [...store.getShipments()];
     const search = store.filters.search.toLowerCase();
 
-    // Recherche par numéro de suivi ou destinataire
     if (search) {
         shipments = shipments.filter(item =>
             item.trackingNumber.toLowerCase().includes(search) ||
@@ -136,21 +126,18 @@ function applyFilters() {
         );
     }
 
-    // Filtre par statut
     if (store.filters.status) {
         shipments = shipments.filter(item =>
             item.status === store.filters.status
         );
     }
 
-    // Filtre par transporteur
     if (store.filters.carrier) {
         shipments = shipments.filter(item =>
             item.carrier === store.filters.carrier
         );
     }
 
-    // Tri par date ou priorité
     if (store.filters.sort === "priority") {
         shipments.sort((a, b) => Number(b.isPriority) - Number(a.isPriority));
     } else {
@@ -162,8 +149,6 @@ function applyFilters() {
     displayPagination(shipments);
 }
 
-
-// AFFICHER LA PAGINATION
 function displayPagination(shipments) {
     paginationContainer.textContent = "";
     const totalPages = Math.ceil(shipments.length / ITEMS_PER_PAGE);
@@ -199,7 +184,6 @@ function displayPagination(shipments) {
     }
 }
 
-// ENREGISTRER UN FILTRE
 function updateFilter(name, value) {
     store.setFilter(name, value);
     saveFilters(store.filters);
@@ -207,7 +191,6 @@ function updateFilter(name, value) {
     applyFilters();
 }
 
-// RESTAURER LES FILTRES
 function restoreFilters() {
     const filters = getFilters();
     store.filters = filters;
@@ -216,7 +199,6 @@ function restoreFilters() {
     sortFilter.value = filters.sort;
 }
 
-// NAVIGATION ENTRE LES PAGES
 document.querySelectorAll("[data-page]").forEach(link => {
     link.addEventListener("click", event => {
         event.preventDefault();
@@ -240,12 +222,10 @@ document.querySelectorAll("[data-page]").forEach(link => {
     });
 });
 
-// RECHERCHE AVEC DEBOUNCE
 searchInput.addEventListener("input", debounce(() => {
     updateFilter("search", searchInput.value);
 }, 300));
 
-// CHANGEMENT DES FILTRES
 statusFilter.addEventListener("change", () => {
     updateFilter("status", statusFilter.value);
 });
@@ -258,18 +238,15 @@ sortFilter.addEventListener("change", () => {
     updateFilter("sort", sortFilter.value);
 });
 
-// OUVRIR LE FORMULAIRE DE CREATION
 document.getElementById("new-shipment-button").addEventListener("click", () => {
     document.getElementById("new-shipment-form").reset();
     document.getElementById("new-shipment-error").textContent = "";
     openNewModal();
 });
 
-// FERMER LE FORMULAIRE DE CREATION
 document.getElementById("close-new-dialog").addEventListener("click", closeNewModal);
 document.getElementById("cancel-new-dialog").addEventListener("click", closeNewModal);
 
-// CREER UNE EXPEDITION
 document.getElementById("new-shipment-form").addEventListener("submit", async event => {
     event.preventDefault();
 
@@ -296,7 +273,6 @@ document.getElementById("new-shipment-form").addEventListener("submit", async ev
     }
 });
 
-// DELEGATION D'EVENEMENTS POUR LES BOUTONS VOIR
 document.addEventListener("click", async event => {
     const button = event.target.closest('[data-action="view"]');
 
@@ -315,11 +291,9 @@ document.addEventListener("click", async event => {
     }
 });
 
-// FERMER LA FENETRE DE DETAIL
 document.getElementById("close-detail-dialog").addEventListener("click", closeDetailModal);
 document.getElementById("cancel-detail-dialog").addEventListener("click", closeDetailModal);
 
-// MODIFIER UNE EXPEDITION
 document.getElementById("shipment-detail-form").addEventListener("submit", async event => {
     event.preventDefault();
 
@@ -342,7 +316,6 @@ document.getElementById("shipment-detail-form").addEventListener("submit", async
     }
 });
 
-// SUPPRIMER UNE EXPEDITION
 document.getElementById("delete-shipment-button").addEventListener("click", async () => {
     const id = document.getElementById("detail-id").value;
 
@@ -363,6 +336,5 @@ document.getElementById("delete-shipment-button").addEventListener("click", asyn
     }
 });
 
-// DEMARRAGE DE L'APPLICATION
 restoreFilters();
 loadShipments();
